@@ -1,0 +1,15 @@
+{
+  "name": "break-room",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Six quick games for work downtime. Static, offline, no build step.",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.mjs",
+    "validate": "node tools/validate.mjs",
+    "stamp": "node tools/stamp.mjs",
+    "serve": "node tools/serve.mjs",
+    "e2e": "node tests/e2e/run.mjs",
+    "check": "npm run validate && npm test"
+  }
+}
