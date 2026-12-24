@@ -111,7 +111,7 @@ export function playScreen(app, meta, game, opts) {
     if (over) return;
     started = true;
     instance.start();
-    if (saved) { pause(); veil.querySelector('h2').textContent = 'Welcome back'; }
+    if (saved && !over) { pause(); veil.querySelector('h2').textContent = 'Welcome back'; }
   });
 
   return {

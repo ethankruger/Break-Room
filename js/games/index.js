@@ -32,7 +32,7 @@ export const GAMES = [
   },
   {
     id: 'higherlower', slot: 3, name: 'Higher or Lower', tag: 'One wrong call ends the run',
-    how: ['Is the next one higher or lower than the last?', 'Gaps get smaller as your streak grows.', 'One wrong answer ends it, or the 100 second clock does.'],
+    how: ['Is the next one higher or lower than the last?', 'Gaps get smaller as your streak grows.', 'One wrong answer ends it, or the 90 second clock does.'],
     par: 9, format: (s) => `${fmt(s)} in a row`, unit: 'streak',
     load: () => import('./higherlower.js'),
   },
