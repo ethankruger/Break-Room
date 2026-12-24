@@ -52,6 +52,7 @@ export function create(ctx) {
     board.classList.toggle('stuck', stuck);
   }
   function float(text) {
+    board.querySelector('.mc-float')?.remove();
     const el = h('span', { class: 'mc-float' }, text);
     board.append(el);
     timers.push(setTimeout(() => el.remove(), 900));

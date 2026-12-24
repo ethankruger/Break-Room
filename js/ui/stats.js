@@ -36,7 +36,7 @@ function columns(points) {
 function bars(rows) {
   const max = Math.max(1, ...rows.map((r) => r.v));
   return h('div', { class: 'hbars' }, rows.map((r) => h('div', { class: 'hbar', 'data-tip': r.tip },
-    h('span', { class: 'hl' }, r.label), h('span', { class: 'ht' }, h('i', { vars: { '--p': r.v / max } })), h('span', { class: 'hv' }, r.text))));
+    h('span', { class: 'hb-l' }, r.label), h('span', { class: 'ht' }, h('i', { vars: { '--p': r.v / max } })), h('span', { class: 'hv' }, r.text))));
 }
 
 function spark(g, scores) {

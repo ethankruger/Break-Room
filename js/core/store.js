@@ -145,6 +145,10 @@ export class Store {
     }
     return this.persistent;
   }
+  /** Take on what another tab just saved, so two tabs never undo each other. */
+  adopt(text) {
+    try { this.state = this.parse(text); return true; } catch { return false; }
+  }
   export() {
     return JSON.stringify({ app: 'break-room', ...this.state }, null, 1);
   }

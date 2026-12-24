@@ -37,7 +37,7 @@ export class DockScene {
     this.h = box.height;
     this.cv.width = Math.round(this.w * this.dpr);
     this.cv.height = Math.round(this.h * this.dpr);
-    this.k = Math.min(1.35, this.w / 360, Math.max(0.8, this.h / 470));
+    this.k = Math.min(1.35, this.w / 360, Math.max(0.55, this.h / 500));
     this.sprites.clear();
   }
   goal(sim) { return Math.max(0, sim.hook + BASE + 20 - (this.h - 96) / this.k); }
@@ -195,7 +195,7 @@ export class DockScene {
     const { g } = this;
     const x = sim.craneX();
     const y = -sim.hook;
-    const rail = -(cam + view - BASE) + 74;
+    const rail = -(cam + view - BASE) + 82 / this.k;
     g.lineWidth = 4; g.strokeStyle = INK;
     g.fillStyle = '#e4572e';
     g.fillRect(left - 6, rail, right - left + 12, 14); g.strokeRect(left - 6, rail, right - left + 12, 14);

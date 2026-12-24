@@ -10,8 +10,8 @@ const parts = {
   'play on a phone, action games': () => play('phone', ['higherlower', 'stacker', 'merge']),
   'play on a desktop, word games': () => play('desk', ['deepcut', 'closest', 'timeline']),
   'play on a desktop, action games': () => play('desk', ['higherlower', 'stacker', 'merge']),
-  'systems, part 1': () => systems(names.slice(0, 3)),
-  'systems, part 2': () => systems(names.slice(3)),
+  'systems, part 1': () => systems(names.slice(0, 4)),
+  'systems, part 2': () => systems(names.slice(4)),
   offline,
 };
 const only = process.argv[2];

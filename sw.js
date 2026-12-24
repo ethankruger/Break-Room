@@ -1,6 +1,6 @@
 // Offline support. Everything is cached on install, then served from the cache.
 /* stamp:start */
-const VERSION = '1d81082aec03';
+const VERSION = 'a123f9fc8047';
 const FILES = [
   "index.html",
   "manifest.webmanifest",

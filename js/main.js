@@ -1,4 +1,4 @@
-import { Store } from './core/store.js';
+import { Store, KEY } from './core/store.js';
 import { dayKey, dailySeed, seedToKey } from './core/dates.js';
 import { randomSeed } from './core/rng.js';
 import { decodeChallenge } from './core/challenge.js';
@@ -162,6 +162,9 @@ app.dailySeed = dailySeed;
 app.seedToKey = seedToKey;
 
 window.addEventListener('hashchange', route);
+window.addEventListener('storage', (e) => {
+  if (e.key === KEY && e.newValue && store.adopt(e.newValue)) { applySettings(); if (/^#?\/?$/.test(location.hash)) route(); }
+});
 mq.addEventListener('change', applySettings);
 
 const leaving = () => { screen?.onHide?.(); app.save(); };

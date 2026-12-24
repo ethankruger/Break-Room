@@ -14,7 +14,7 @@
 .slot:nth-last-child(-n+2) .ledge { border-bottom: 0; }
 .num { font: 400 1.05rem/1 Bagel, sans-serif; width: 28px; height: 28px; flex: none; border-radius: 7px; display: grid; place-items: center; background: var(--enamel); color: var(--on-enamel); }
 .what { flex: 1; min-width: 0; display: grid; }
-.nm { font-weight: 700; line-height: 1.1; font-size: .96rem; white-space: nowrap; letter-spacing: -.01em; }
+.nm { font-weight: 700; line-height: 1.1; font-size: .92rem; white-space: nowrap; letter-spacing: -.01em; }
 .bs { font-size: .8rem; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lamp { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; flex: none; border-radius: 50%; border: 3px solid var(--line); display: grid; place-items: center; background: var(--go); }
 .lamp .i { width: 14px; height: 14px; stroke-width: 5; color: var(--panel); }
@@ -159,3 +159,4 @@
 .fig table { width: 100%; border-collapse: collapse; } .fig td, .fig th { text-align: left; padding: 4px 6px; border-top: 1px solid var(--soft); font-variant-numeric: tabular-nums; } .fig td { text-align: right; } .fig thead th:not(:first-child) { text-align: right; }
 .empty { display: grid; gap: 16px; padding: 30px 0; }
 @media (min-width: 860px) { .stats { display: grid; grid-template-columns: 1fr 1fr; align-content: start; align-items: start; } .stats > .bar, .stats > .tiles, .stats > .fine { grid-column: 1 / -1; } .stats > .key { justify-self: start; } }
+@media (max-width: 350px) { .nm { white-space: normal; } .ledge { min-height: 58px; } }

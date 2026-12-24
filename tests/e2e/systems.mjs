@@ -48,21 +48,32 @@ const cases = {
       ok(after.state.left <= before.state.left, `${id} clock must not refill`);
     }));
   },
+  async 'two open tabs do not undo each other'(t) {
+    const a = await t.page();
+    await a.goto(t.url);
+    await a.waitForSelector('.machine');
+    const b = await a.context().newPage();
+    await begin(b, t.url, 'higherlower', 'Practice');
+    await players.higherlower(b, quiet);
+    await hide(a, true);
+    same((await save(a)).games.higherlower.plays, 1, 'the round from the other tab');
+  },
   async 'boss key swaps to a spreadsheet and back'(t) {
     const p = await t.page();
     await begin(p, t.url, 'merge', 'Practice');
     await p.getByRole('button', { name: /Boss key/ }).click();
-    await seen(p.locator('.play-merge'), 'the game should be out of sight', 'hidden');
+    await seen(p.locator('#boss'), 'the sheet should open');
+    ok(await p.evaluate(() => [[20, 20], [187, 330], [360, 650]].every(([x, y]) => document.elementFromPoint(x, y).closest('#boss'))), 'the sheet should cover the game');
     ok(!/break room/i.test(await p.title()), 'the tab title should change too');
     ok(!/break room|merge/i.test(await p.locator('#boss').innerText()), 'nothing on the sheet should give it away');
     if (SHOTS) await p.screenshot({ path: `${SHOTS}/boss.png` });
     await p.touchscreen.tap(150, 300);
-    await seen(p.locator('.play-merge'), 'one tap should return');
+    await seen(p.locator('#boss'), 'one tap should return', 'hidden');
     await seen(p.getByRole('dialog', { name: 'Paused' }), 'the round should be paused');
     await p.keyboard.press('Escape');
-    await seen(p.locator('.play-merge'), 'Escape should work as well', 'hidden');
+    await seen(p.locator('#boss'), 'Escape should work as well');
     await p.keyboard.press('Escape');
-    await seen(p.locator('.play-merge'), 'and return');
+    await seen(p.locator('#boss'), 'and return', 'hidden');
   },
   async 'a challenge link deals the same round and names a winner'(t) {
     const a = await t.page(DESK, { permissions: ['clipboard-read', 'clipboard-write'] });
