@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="canteen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Break Room</title>
+<meta name="description" content="Six quick games for work downtime. New dailies every day, works offline, and there is a boss key.">
+<meta name="theme-color" content="#2440B0">
+<meta property="og:title" content="Break Room">
+<meta property="og:description" content="Six quick games for work downtime. New dailies every day.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icons/share.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" id="favicon">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/games.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="app"><p class="boot">Loading Break Room</p></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="live" class="sr" aria-live="assertive" aria-atomic="true"></div>
+<div id="boss" hidden></div>
+<noscript><p class="boot">Break Room needs JavaScript turned on.</p></noscript>
+</body>
+</html>

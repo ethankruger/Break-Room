@@ -1,0 +1,22 @@
+{
+  "name": "Break Room",
+  "short_name": "Break Room",
+  "description": "Six quick games for work downtime.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#BFDCCF",
+  "theme_color": "#2440B0",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Deep Cut daily", "url": "./#/g/deepcut", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Random game", "url": "./#/random", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
