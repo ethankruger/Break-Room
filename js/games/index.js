@@ -51,7 +51,7 @@ export const GAMES = [
   {
     id: 'merge', slot: 6, name: 'Merge Crates', tag: 'Swipe, combine, fill the order',
     how: ['Swipe to slide every crate. Matching crates combine.', 'Make the crate on the order ticket for a bonus.', '110 seconds and three undos.'],
-    par: 1400, format: (s) => `${fmt(s)} pts`, unit: 'points',
+    par: 1800, format: (s) => `${fmt(s)} pts`, unit: 'points',
     load: () => import('./merge.js'),
   },
 ];

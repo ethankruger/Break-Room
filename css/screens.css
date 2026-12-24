@@ -98,6 +98,7 @@
 .ticket-top { font-weight: 700; } .ticket-score { font: 400 2.3rem/1.1 Bagel, sans-serif; }
 
 .result-cols { display: grid; gap: 24px; }
+.result-cols:not(:has(.review)) { max-width: 460px; width: 100%; margin-inline: auto; }
 .receipt { display: grid; gap: 14px; }
 .verdict { font-size: 1.35rem; color: var(--soft); }
 .score { font-size: clamp(2.8rem, 15vw, 4.2rem); margin-top: -10px; }
@@ -118,7 +119,7 @@
 .rev small { grid-column: 1 / -1; color: var(--soft); font-size: .9rem; }
 @media (min-width: 860px) {
   .page { max-width: 920px; padding-inline: 32px; }
-  .intro-body, .result-cols { grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+  .intro-body, .result-cols:has(.review) { grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
   .plinth { height: 380px; padding-bottom: 0; } .plinth .product { height: 300px; }
 }
 

@@ -64,7 +64,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
 .stack { display: grid; gap: 12px; }
 ol { list-style: none; padding: 0; }
-.emoji { letter-spacing: .08em; font-size: 1.25rem; line-height: 1.5; white-space: pre-line; }
+.emoji { font-size: 1.15rem; font-weight: 700; line-height: 1.5; white-space: pre-line; }
 
 /* keys: chunky moulded buttons that press down */
 .key {

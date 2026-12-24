@@ -148,14 +148,18 @@ export class Store {
   export() {
     return JSON.stringify({ app: 'break-room', ...this.state }, null, 1);
   }
-  import(text) {
+  /** Read a save file without applying it. Throws a plain-language error. */
+  parse(text) {
     let raw;
     try {
       raw = JSON.parse(text);
     } catch {
       throw new Error('That file is not valid JSON.');
     }
-    this.state = migrate(raw);
+    return migrate(raw);
+  }
+  import(text) {
+    this.state = this.parse(text);
     this.save();
   }
   reset() {

@@ -165,6 +165,7 @@ export function create(ctx) {
       scene.start();
       st.phase === 'reveal' ? reveal(false, '') : ask();
     },
+    onKey(e) { if (e.key === 'Enter' && !e.repeat && st.phase === 'reveal' && document.activeElement?.tagName !== 'BUTTON') { e.preventDefault(); advance(); } },
     holdClock: () => st.phase === 'reveal',
     pause() { scene.stop(); },
     resume() { scene.start(); (panel.querySelector('input') ?? panel.querySelector('.key.primary'))?.focus({ preventScroll: true }); },

@@ -33,6 +33,7 @@ export default function settingsScreen(app) {
     if (!f) return;
     try {
       const text = await f.text();
+      app.store.parse(text);
       if (!confirm('Replace everything saved on this device with this file?')) return;
       app.store.import(text);
       app.applySettings();
@@ -65,6 +66,6 @@ export default function settingsScreen(app) {
         } }, 'Erase')), file),
     h('section', {}, h('h2', {}, 'Keyboard'),
       h('dl', { class: 'keys-help' }, [['Esc', 'Boss key, on and off'], ['1 to 6', 'Pick a game on the home screen'], ['R', 'Random game'], ['P', 'Pause'], ['Enter', 'Submit, or continue'], ['Arrows', 'Move, choose or swipe'], ['Space', 'Drop a pallet']].map(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))),
-    h('p', { class: 'fine' }, 'Rarity in Deep Cut is estimated. Facts were written by hand and checked against general knowledge; anything that can change carries a date.'));
+    h('p', { class: 'fine' }, 'Rarity in Deep Cut is estimated. Facts were written by hand and have not been independently audited. Anything that can change carries a date.'));
   return { el, title: 'Settings' };
 }
