@@ -53,6 +53,8 @@ export function playScreen(app, meta, game, opts) {
     showTimer: () => { timer.style.visibility = ''; },
   });
 
+  stage.game = instance; // lets the browser tests reach the simulation
+
   function save() {
     if (over || !started) return;
     app.state.saves[key] = { seed, challenge, state: JSON.parse(JSON.stringify(instance.serialize())) };
